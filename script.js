@@ -72,7 +72,7 @@ function vsBarPair(elId, meVal, herVal, suffix = '') {
 document.getElementById('teAmoBig').innerHTML = `${fmt(STATS.te_amo_total_occurrences)}<span class="lbl">veces se dijo "te amo"</span>`;
 vsBarPair('vsTeAmo', STATS.te_amo_by_me, STATS.te_amo_by_her);
 const teAmoFirstWho = STATS.te_amo_first_sender === 'yo' ? 'Tú lo dijiste primero' : 'Ella lo dijo primero';
-document.getElementById('teAmoNote').textContent = `${teAmoFirstWho}, el ${fmtDateLong(STATS.te_amo_first_date)} 💘`;
+document.getElementById('teAmoNote').textContent = `${teAmoFirstWho} en el chat, el ${fmtDateLong(STATS.te_amo_first_date)} · el archivo local de WhatsApp Desktop no tiene mensajes de antes de esta fecha, así que pudo haber sido antes 💘`;
 
 // ---------- who talks more ----------
 vsBarPair('vsMessages', STATS.me_count, STATS.her_count);
