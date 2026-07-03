@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-hearts" id="bgHearts"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">💌 archivo privado de chats</div>
+    <h1>Nuestra Historia</h1>
+    <p class="hero-sub">Todo lo que nos hemos dicho, contado en números (y corazones)</p>
+    <div class="hero-since">
+      <span id="sinceDate">—</span>
+      <div class="counter-wrap">
+        <span id="dayCounter">0</span>
+        <span class="counter-label">días hablando sin parar</span>
+      </div>
+    </div>
+    <div class="scroll-hint">baja para ver las stats ↓</div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HEADLINE STATS -->
+  <section class="stat-grid" id="headlineStats"></section>
+
+  <!-- WHO TALKS MORE -->
+  <section class="card wide">
+    <h2>¿Quién habla más? 🗣️</h2>
+    <div class="vs-bars" id="vsMessages"></div>
+    <div class="vs-bars" id="vsWords"></div>
+    <p class="fun-note" id="vsNote"></p>
+  </section>
+
+  <!-- GROWTH CHART -->
+  <section class="card wide">
+    <h2>La evolución mes a mes 📈</h2>
+    <canvas id="growthChart" height="90"></canvas>
+  </section>
+
+  <div class="two-col">
+    <section class="card">
+      <h2>¿Qué día hablamos más? 📅</h2>
+      <canvas id="dowChart"></canvas>
+    </section>
+    <section class="card">
+      <h2>¿A qué hora somos más intensos? 🌙</h2>
+      <canvas id="hourChart"></canvas>
+    </section>
+  </div>
+
+  <!-- FUN FACTS -->
+  <section class="card wide">
+    <h2>Fun Facts ✨</h2>
+    <div class="facts-grid" id="factsGrid"></div>
+  </section>
+
+  <!-- EMOJI LEADERBOARD -->
+  <section class="card wide">
+    <h2>Top emojis de la relación 😂❤️</h2>
+    <div class="emoji-board" id="emojiBoard"></div>
+  </section>
+
+  <!-- MEDIA -->
+  <section class="card wide">
+    <h2>Todo lo que nos hemos mandado 📸🎤</h2>
+    <div class="media-grid" id="mediaGrid"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Hecho con 💜 a partir de <span id="totalFooter">0</span> mensajes, generado el <span id="genDate"></span></p>
+</footer>
+
+<script src="stats.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
