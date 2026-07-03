@@ -382,5 +382,13 @@
   "median_reply_seconds_me": 44.0,
   "median_reply_seconds_her": 80,
   "avg_reply_seconds_me": 934.3144864117918,
-  "avg_reply_seconds_her": 839.1871472993205
+  "avg_reply_seconds_her": 839.1871472993205,
+  "te_amo_total_occurrences": 269,
+  "te_amo_messages_count": 258,
+  "te_amo_by_me": 143,
+  "te_amo_by_her": 126,
+  "te_amo_msgs_by_me": 142,
+  "te_amo_msgs_by_her": 116,
+  "te_amo_first_date": "2025-05-19",
+  "te_amo_first_sender": "yo"
 }

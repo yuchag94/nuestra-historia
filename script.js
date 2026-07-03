@@ -57,21 +57,26 @@ document.getElementById('headlineStats').innerHTML = headline.map(h => `
   <div class="stat-card"><div class="num">${h.num}</div><div class="lbl">${h.lbl}</div></div>
 `).join('');
 
+// ---------- shared vs-bar renderer ----------
+function vsBarPair(elId, meVal, herVal, suffix = '') {
+  const total = meVal + herVal;
+  const mePct = Math.round((meVal / total) * 100);
+  const herPct = 100 - mePct;
+  document.getElementById(elId).innerHTML = `
+    <div class="vs-row me"><div class="who">Tú</div><div class="track"><div class="fill" style="width:${mePct}%"></div></div><div class="val">${fmt(meVal)}${suffix}</div></div>
+    <div class="vs-row her"><div class="who">Ella</div><div class="track"><div class="fill" style="width:${herPct}%"></div></div><div class="val">${fmt(herVal)}${suffix}</div></div>
+  `;
+}
+
+// ---------- te amo counter ----------
+document.getElementById('teAmoBig').innerHTML = `${fmt(STATS.te_amo_total_occurrences)}<span class="lbl">veces se dijo "te amo"</span>`;
+vsBarPair('vsTeAmo', STATS.te_amo_by_me, STATS.te_amo_by_her);
+const teAmoFirstWho = STATS.te_amo_first_sender === 'yo' ? 'Tú lo dijiste primero' : 'Ella lo dijo primero';
+document.getElementById('teAmoNote').textContent = `${teAmoFirstWho}, el ${fmtDateLong(STATS.te_amo_first_date)} 💘`;
+
 // ---------- who talks more ----------
-const totalMsgs = STATS.me_count + STATS.her_count;
-const mePct = Math.round((STATS.me_count / totalMsgs) * 100);
-const herPct = 100 - mePct;
-document.getElementById('vsMessages').innerHTML = `
-  <div class="vs-row me"><div class="who">Tú</div><div class="track"><div class="fill" style="width:${mePct}%">${fmt(STATS.me_count)}</div></div></div>
-  <div class="vs-row her"><div class="who">Ella</div><div class="track"><div class="fill" style="width:${herPct}%">${fmt(STATS.her_count)}</div></div></div>
-`;
-const totalWords = STATS.word_by_me + STATS.word_by_her;
-const meWPct = Math.round((STATS.word_by_me / totalWords) * 100);
-const herWPct = 100 - meWPct;
-document.getElementById('vsWords').innerHTML = `
-  <div class="vs-row me"><div class="who">Tú</div><div class="track"><div class="fill" style="width:${meWPct}%">${fmt(STATS.word_by_me)} palabras</div></div></div>
-  <div class="vs-row her"><div class="who">Ella</div><div class="track"><div class="fill" style="width:${herWPct}%">${fmt(STATS.word_by_her)} palabras</div></div></div>
-`;
+vsBarPair('vsMessages', STATS.me_count, STATS.her_count);
+vsBarPair('vsWords', STATS.word_by_me, STATS.word_by_her);
 const talker = STATS.her_count > STATS.me_count ? 'ella habla más' : 'tú hablas más';
 const replyWinner = STATS.median_reply_seconds_me < STATS.median_reply_seconds_her ? 'Tú respondes más rápido' : 'Ella responde más rápido';
 document.getElementById('vsNote').textContent = `En mensajes ${talker} 💬 · ${replyWinner} en promedio (${secToHuman(Math.min(STATS.median_reply_seconds_me, STATS.median_reply_seconds_her))} vs ${secToHuman(Math.max(STATS.median_reply_seconds_me, STATS.median_reply_seconds_her))})`;
